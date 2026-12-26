@@ -465,19 +465,9 @@
     }
   });
 
-  /* ---------- THEME ---------- */
-  const html = document.documentElement;
-  const themeToggle = document.getElementById('themeToggle');
-  const sunIcon = document.getElementById('themeIconSun');
-  const moonIcon = document.getElementById('themeIconMoon');
-  function applyTheme(t) {
-    html.setAttribute('data-theme', t);
-    localStorage.setItem('ap_theme_v2', t);
-    sunIcon.style.display = t === 'dark' ? 'none' : 'block';
-    moonIcon.style.display = t === 'dark' ? 'block' : 'none';
-  }
-  applyTheme(localStorage.getItem('ap_theme_v2') || 'light');
-  themeToggle.addEventListener('click', () => applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+  /* ---------- THEME (DARK MODE ONLY) ---------- */
+  document.documentElement.setAttribute('data-theme', 'dark');
+  localStorage.removeItem('ap_theme_v2');
 
   /* ---------- MOBILE MENU & SCROLL ---------- */
   const mobileDrawer = document.getElementById('mobileDrawer');
@@ -906,8 +896,7 @@
   const cmdItems = [
     ...PROJECTS.map(p => ({ label: p.title, type: 'Project', action: () => openProjectModal(p.id) })),
     ...EXPERIENCE.map(x => ({ label: `${x.company} — ${x.role}`, type: 'Role', action: () => { location.hash = '#experience'; } })),
-    ...CERTS.map(c => ({ label: c.title, type: 'Credential', action: () => { location.hash = '#certs'; } })),
-    { label: 'Toggle Light / Dark Mode', type: 'Theme', action: () => themeToggle.click() }
+    ...CERTS.map(c => ({ label: c.title, type: 'Credential', action: () => { location.hash = '#certs'; } }))
   ];
   const renderCmd = (q = '') => {
     const hits = cmdItems.filter(it => !q || (it.label + it.type).toLowerCase().includes(q.toLowerCase()));
