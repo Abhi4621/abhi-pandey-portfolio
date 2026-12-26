@@ -312,21 +312,6 @@
       ],
       tags: ['Python', 'AST Analysis', 'REST APIs', 'Developer Tools'],
       repo: 'https://github.com/Abhi4621/ERPNext'
-    },
-    {
-      company: 'Competence Exports Private Limited',
-      role: 'Operations Intern',
-      domain: 'Operations',
-      period: 'Nov – Dec 2025',
-      initials: 'CE',
-      summary: 'Coordinated stakeholders, maintained RTM documentation, and supported UAT execution.',
-      bullets: [
-        'Coordinated with stakeholders to gather business requirements, clarify responsibilities, and share regular project updates.',
-        'Maintained a detailed Requirements Traceability Matrix (RTM) to track requirements, ownership, status, and pending actions.',
-        'Prepared comprehensive documentation, monitored deliverables, and followed up on tasks to support timely project execution.',
-        'Assisted with UAT coordination, issue tracking, and milestone status reporting to keep project execution on schedule.'
-      ],
-      tags: ['Operations', 'RTM', 'UAT Coordination', 'Stakeholder Management']
     }
   ];
 
